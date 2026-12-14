@@ -40,7 +40,7 @@ function page(route) {
   <noscript><div class="noscript-notice">To enquire, text <a href="sms:${B.sms}">${B.phone}</a> or email <a href="mailto:${B.email}">${B.email}</a>. Interactive forms need JavaScript.</div></noscript>
   <main id="main" tabindex="-1">${renderPage(route)}</main>
   ${footer()}
-  <script type="module" src="/static-site.js?v=${version}"></script>
+  <script type="module" src="/static-site.js?v=${version}"></script>${privatePage ? '' : '\n  <script defer src="/festive.js?v=1"></script>'}
 </body>
 </html>
 `.replace(/[\t ]+$/gm, '');
