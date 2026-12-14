@@ -11,8 +11,8 @@
   }
   function themeAt(date) {
     const {year:y,month:m,day:d}=Object.fromEntries(nz.formatToParts(date).map(p=>[p.type,Number(p.value)]));
-    if(m===12&&d<=26) return 'christmas';
-    if(m===12&&d>=27||m===1&&d<=5) return 'newyear';
+    if(m===12&&d>=14&&d<=29) return 'christmas';
+    if((m===12&&d>=30)||(m===1&&d<=5)) return 'newyear';
     const today=day(y,m,d), e=easter(y);
     if(today>=e-2&&today<=e+1) return 'easter';
     if(mDays[y]) { const f=day(y,...mDays[y]); if(today>=f-3&&today<=f+2) return 'matariki'; }
